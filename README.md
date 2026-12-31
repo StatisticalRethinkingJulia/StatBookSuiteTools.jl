@@ -1,5 +1,11 @@
 # StatBookSuiteTools.jl
 
+![Lifecycle](https://img.shields.io/badge/lifecycle-active-green.svg)
+[![Docs stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/stable)
+[![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/dev)
+[![CI](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl/actions/workflows/CI.yml)
+[![Coverage](https://codecov.io/gh/StatisticalRethinkingJulia/StatBookSuiteTools.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/StatisticalRethinkingJulia/StatBookSuiteTools.jl)
+
 The code that four suites of Pluto notebooks share. Each suite translates the models of a book to Julia, for CmdStan.jl, DynamicHMC.jl and Turing.jl:
 
 * [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) for *Statistical Rethinking*
