@@ -1,5 +1,5 @@
 """
-    BookSuiteTools
+    StatBookSuiteTools
 
 The code that the book suites share: ARMModeling.jl, BayesianWorkflow.jl,
 RegressionAndOtherStories.jl and StatisticalRethinking.jl, with their notebook projects.
@@ -17,7 +17,7 @@ with these packages:
 * `using Turing, MCMCChains`: `turing_sample`, `turing_quap` and the functions for their results;
 * `using Makie` or `using CairoMakie`: `trankplot`, `plot_chains`.
 """
-module BookSuiteTools
+module StatBookSuiteTools
 
 using DataFrames, Distributions
 using StatsBase, Statistics, Random, LinearAlgebra

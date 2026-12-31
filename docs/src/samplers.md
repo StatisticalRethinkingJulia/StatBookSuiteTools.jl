@@ -1,6 +1,6 @@
 # Using a sampler
 
-The code for each sampler is a [package extension](https://pkgdocs.julialang.org/v1/creating-packages/#Conditional-loading-of-code-in-packages-(Extensions)). It loads when the packages of the sampler are loaded next to BookSuiteTools.jl, or next to the package of a book suite, which loads BookSuiteTools.jl.
+The code for each sampler is a [package extension](https://pkgdocs.julialang.org/v1/creating-packages/#Conditional-loading-of-code-in-packages-(Extensions)). It loads when the packages of the sampler are loaded next to StatBookSuiteTools.jl, or next to the package of a book suite, which loads StatBookSuiteTools.jl.
 
 | Sampler | Load with | Adds |
 |:--|:--|:--|
@@ -13,7 +13,7 @@ The code for each sampler is a [package extension](https://pkgdocs.julialang.org
 The examples fit a regression to simulated data:
 
 ```julia
-using BookSuiteTools, DataFrames, Distributions
+using StatBookSuiteTools, DataFrames, Distributions
 
 x = range(-2, 2; length = 100)
 y = 1.5 .+ 0.8 .* x .+ 0.6 .* randn(100)

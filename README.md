@@ -1,4 +1,4 @@
-# BookSuiteTools.jl
+# StatBookSuiteTools.jl
 
 The code that four suites of Pluto notebooks share. Each suite translates the models of a book to Julia, for CmdStan.jl, DynamicHMC.jl and Turing.jl:
 

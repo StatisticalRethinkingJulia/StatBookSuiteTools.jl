@@ -1,7 +1,7 @@
 # The Turing extension, loaded as in a Turing notebook
 module TuringTests
 
-using BookSuiteTools, Turing, MCMCChains, Test
+using StatBookSuiteTools, Turing, MCMCChains, Test
 using Turing.Bijectors: ordered
 using DataFrames, Distributions, Statistics, LinearAlgebra
 using Random: Random, Xoshiro
@@ -13,7 +13,7 @@ const Y_REG = 1.5 .+ 0.8 .* X_REG .+ 0.6 .* randn(Xoshiro(11), 200)
 const LS = [ones(200) X_REG] \ Y_REG
 const S_REG = std(Y_REG .- LS[1] .- LS[2] .* X_REG)
 
-@test Base.get_extension(BookSuiteTools, :TuringExt) !== nothing
+@test Base.get_extension(StatBookSuiteTools, :TuringExt) !== nothing
 
 @model function test_model(y)
     mu ~ Normal(0, 5)
@@ -53,7 +53,7 @@ const RD = NUTS(1000, 0.8; adtype = AutoReverseDiff(; compile = true))
         # Matrix parameters, also with 10 or more elements, and a vector with one element
         x = reshape(collect(1.0:24.0), 2, 12)
         mat = Chains(reshape(x, 2, 12, 1), [["S[$i, $j]" for j in 1:4 for i in 1:2]; ["v[1]", "L.L[1, 1]", "L.L[2, 1]", "L.L[2, 2]"]])
-        θ = Base.get_extension(BookSuiteTools, :TuringExt).parameter_tuples(mat)[2]
+        θ = Base.get_extension(StatBookSuiteTools, :TuringExt).parameter_tuples(mat)[2]
         @test keys(θ) == (:S, :v, :L)
         @test θ.S == [2 6 10 14; 4 8 12 16] && θ.v == [18] && θ.L == [20 0; 22 24]
     end
@@ -98,7 +98,7 @@ const RD = NUTS(1000, 0.8; adtype = AutoReverseDiff(; compile = true))
 
     @testset "names" begin
         # As in CmdStan
-        stan_name = Base.get_extension(BookSuiteTools, :TuringExt).stan_name
+        stan_name = Base.get_extension(StatBookSuiteTools, :TuringExt).stan_name
         @test stan_name(Symbol("b[2]")) == "b.2"
         @test stan_name("S[1, 2]") == "S.1.2"
         @test stan_name(:sigma) == "sigma"

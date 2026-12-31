@@ -130,7 +130,7 @@ end
     # Declared here; the methods are in the extensions
     for f in (posterior_df, fit_summary, distr, pointwise_loglik)
         @test f isa Function
-        @test parentmodule(f) === BookSuiteTools
+        @test parentmodule(f) === StatBookSuiteTools
     end
 end
 

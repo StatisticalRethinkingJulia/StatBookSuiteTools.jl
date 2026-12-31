@@ -97,7 +97,7 @@ returned instead of draws.
 
 ## Examples
 ```jldoctest
-julia> using BookSuiteTools, DataFrames, Distributions
+julia> using StatBookSuiteTools, DataFrames, Distributions
 
 julia> d = DataFrame(:mu => [1.0, 2.0], :sigma => [0.0, 0.0])
 2×2 DataFrame

@@ -37,7 +37,7 @@ function compare_with_stan end
 """
     cmdstan_info()
 
-The versions of the book suites' packages that are loaded, of BookSuiteTools.jl and of
+The versions of the book suites' packages that are loaded, of StatBookSuiteTools.jl and of
 CmdStan.jl, and the CmdStan installation CmdStan.jl uses, as a NamedTuple; e.g. for a bug
 report.
 
@@ -46,7 +46,7 @@ is set (see `cmdstan_home()` of CmdStan.jl).
 
 ```julia
 julia> cmdstan_info()
-(armmodeling = v"0.3.0", booksuitetools = v"0.1.0", cmdstan_jl = v"7.0.3",
+(armmodeling = v"0.3.0", statbooksuitetools = v"0.1.0", cmdstan_jl = v"7.0.3",
  cmdstan_home = "/Users/me/cmdstan-2.40.0", cmdstan_version = v"2.40.0")
 ```
 

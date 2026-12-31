@@ -3,7 +3,7 @@
 The functions for a sampler load with its package; see [Using a sampler](@ref).
 
 ```@docs
-BookSuiteTools
+StatBookSuiteTools
 ```
 
 ## Posteriors and summaries
@@ -20,7 +20,7 @@ compare_posteriors
 link
 simulate
 hpdi
-BookSuiteTools.sample(::BookSuiteTools.DataFrame, ::Any)
+StatBookSuiteTools.sample(::StatBookSuiteTools.DataFrame, ::Any)
 scale_df_cols!
 jitter
 ```

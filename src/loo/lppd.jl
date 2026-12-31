@@ -22,7 +22,7 @@ Vector of float values with the same size as `xseq` and `yseq`.
 
 ## Examples
 ```jldoctest
-julia> using BookSuiteTools, DataFrames, Distributions
+julia> using StatBookSuiteTools, DataFrames, Distributions
 
 julia> df = DataFrame(:mu => [0.0, 1.0])
 2×1 DataFrame

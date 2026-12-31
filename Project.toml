@@ -1,4 +1,4 @@
-name = "BookSuiteTools"
+name = "StatBookSuiteTools"
 uuid = "3f033608-678c-4716-a706-e526136dd12c"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 version = "0.1.0"

@@ -3,14 +3,14 @@
 
 module TuringExt
 
-using BookSuiteTools
-using BookSuiteTools: flat_names, flat_values, unflatten, summary_df
-import BookSuiteTools: posterior_df, loglik, pointwise_loglik, turing_sample, draws_array,
+using StatBookSuiteTools
+using StatBookSuiteTools: flat_names, flat_values, unflatten, summary_df
+import StatBookSuiteTools: posterior_df, loglik, pointwise_loglik, turing_sample, draws_array,
     turing_summary, sampler_summary, turing_elapsed, turing_quap, turing_model
-using BookSuiteTools.DataFrames: DataFrame, metadata!
-using BookSuiteTools.LinearAlgebra: Symmetric, isposdef, pinv
-using BookSuiteTools.Random: Random, AbstractRNG, Xoshiro
-using BookSuiteTools.Statistics: mean
+using StatBookSuiteTools.DataFrames: DataFrame, metadata!
+using StatBookSuiteTools.LinearAlgebra: Symmetric, isposdef, pinv
+using StatBookSuiteTools.Random: Random, AbstractRNG, Xoshiro
+using StatBookSuiteTools.Statistics: mean
 using Turing
 using Turing: DynamicPPL
 using MCMCChains: Chains, replacenames

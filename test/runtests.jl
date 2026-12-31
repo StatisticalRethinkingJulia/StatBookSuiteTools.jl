@@ -1,4 +1,4 @@
-using BookSuiteTools
+using StatBookSuiteTools
 using DataFrames, Distributions, Statistics, StatsBase, Random, LinearAlgebra
 using Test
 
@@ -9,9 +9,9 @@ using Test
     catch e
         sprint(showerror, e)
     end
-    @test Base.get_extension(BookSuiteTools, :CmdStanExt) === nothing
-    @test Base.get_extension(BookSuiteTools, :DynamicHMCExt) === nothing
-    @test Base.get_extension(BookSuiteTools, :TuringExt) === nothing
+    @test Base.get_extension(StatBookSuiteTools, :CmdStanExt) === nothing
+    @test Base.get_extension(StatBookSuiteTools, :DynamicHMCExt) === nothing
+    @test Base.get_extension(StatBookSuiteTools, :TuringExt) === nothing
     @test occursin("using CmdStan", hint(compare_with_stan, "m", "", nothing, DataFrame()))
     @test occursin("using CmdStan", hint(cmdstan_info))
     @test occursin("using DynamicHMC", hint(dhmc_sample, identity, nothing))
@@ -21,14 +21,14 @@ using Test
     @test occursin("using Turing, MCMCChains", hint(turing_quap, nothing))
     # The sampler of a table of draws
     post = DataFrame(a = [1.0, 2.0])
-    @test_throws "sampler" BookSuiteTools.draws_sampler(post)
+    @test_throws "sampler" StatBookSuiteTools.draws_sampler(post)
     metadata!(post, "turing_elapsed", 1.0; style = :note)
-    @test BookSuiteTools.draws_sampler(post) == "turing"
+    @test StatBookSuiteTools.draws_sampler(post) == "turing"
 end
 
 using CmdStan     # loads the CmdStanExt extension; running Stan needs ENV["CMDSTAN"]
 
-@testset "BookSuiteTools" begin
+@testset "StatBookSuiteTools" begin
     include(joinpath(@__DIR__, "test_functions.jl"))
     include(joinpath(@__DIR__, "test_makie.jl"))
     include(joinpath(@__DIR__, "test_cmdstan.jl"))

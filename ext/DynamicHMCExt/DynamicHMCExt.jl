@@ -2,12 +2,12 @@
 
 module DynamicHMCExt
 
-using BookSuiteTools
-using BookSuiteTools: flat_names, flat_values, unflatten, summary_df
-import BookSuiteTools: posterior_df, loglik, pointwise_loglik, dhmc_sample, draws_array,
+using StatBookSuiteTools
+using StatBookSuiteTools: flat_names, flat_values, unflatten, summary_df
+import StatBookSuiteTools: posterior_df, loglik, pointwise_loglik, dhmc_sample, draws_array,
     dhmc_summary, tree_summary, dhmc_quap, transformation, OrderedVector, as_interval
-using BookSuiteTools.DataFrames: DataFrame, metadata!
-using BookSuiteTools.Random: Random, AbstractRNG
+using StatBookSuiteTools.DataFrames: DataFrame, metadata!
+using StatBookSuiteTools.Random: Random, AbstractRNG
 using DynamicHMC, LogDensityProblems, TransformVariables, TransformedLogDensities
 using LogDensityProblemsAD: ADgradient
 import ForwardDiff

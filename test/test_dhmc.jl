@@ -1,7 +1,7 @@
 # The DynamicHMC extension, loaded as in a DynamicHMC notebook
 module DHMCTests
 
-using BookSuiteTools, DynamicHMC, TransformVariables, Test
+using StatBookSuiteTools, DynamicHMC, TransformVariables, Test
 using DataFrames, Distributions, Statistics, LinearAlgebra
 using Random: Random, Xoshiro
 using CmdStan     # for compare_with_stan
@@ -12,7 +12,7 @@ const Y_REG = 1.5 .+ 0.8 .* X_REG .+ 0.6 .* randn(Xoshiro(11), 200)
 const LS = [ones(200) X_REG] \ Y_REG
 const S_REG = std(Y_REG .- LS[1] .- LS[2] .* X_REG)
 
-@test Base.get_extension(BookSuiteTools, :DynamicHMCExt) !== nothing
+@test Base.get_extension(StatBookSuiteTools, :DynamicHMCExt) !== nothing
 
 struct TestModel
     y::Vector{Float64}
@@ -77,7 +77,7 @@ loglik_terms(m::TestModel, θ) = logpdf.(Normal(θ.mu, θ.sigma), m.y)
     end
 
     @testset "names" begin
-        flat_names = BookSuiteTools.flat_names
+        flat_names = StatBookSuiteTools.flat_names
         # Matrices: column-major, as in CmdStan
         θ = TransformVariables.transform(as((S = as(Array, 2, 2),)), zeros(4))
         @test flat_names(θ) == ["S.1.1", "S.2.1", "S.1.2", "S.2.2"]
@@ -204,7 +204,7 @@ loglik_terms(m::TestModel, θ) = logpdf.(Normal(θ.mu, θ.sigma), m.y)
         @test q.mode ≈ [LS; s] rtol = 1e-4
         @test sqrt.(diag(q.vcov)) ≈ [s / sqrt(200), s / norm(X_REG), s / sqrt(400)] rtol = 1e-3
         @test distr(q) isa MvNormal
-        @test BookSuiteTools.quap_summary(q).parameters == q.names
+        @test StatBookSuiteTools.quap_summary(q).parameters == q.names
         @test occursin("Quadratic approximation", sprint(show, MIME"text/plain"(), q))
         # An empty vector parameter has no names
         q0 = dhmc_quap(θ -> logpdf(Normal(θ.a, 1), 0.5), as((a = asℝ, b = as(Vector, 0))))

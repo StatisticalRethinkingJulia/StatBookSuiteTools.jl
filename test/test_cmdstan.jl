@@ -1,6 +1,6 @@
 @testset "CmdStan.jl helpers" begin
-    @test Base.get_extension(BookSuiteTools, :CmdStanExt) !== nothing
-    @test keys(cmdstan_info()) == (:booksuitetools, :cmdstan_jl, :cmdstan_home, :cmdstan_version)
+    @test Base.get_extension(StatBookSuiteTools, :CmdStanExt) !== nothing
+    @test keys(cmdstan_info()) == (:statbooksuitetools, :cmdstan_jl, :cmdstan_home, :cmdstan_version)
     @test cmdstan_info().cmdstan_jl == pkgversion(CmdStan)
     if haskey(ENV, "CMDSTAN")
         stan_model = "
@@ -72,7 +72,7 @@ end
 
 @testset "cmdstan_info" begin
     info = cmdstan_info()
-    @test info.booksuitetools == pkgversion(BookSuiteTools)
+    @test info.statbooksuitetools == pkgversion(StatBookSuiteTools)
     @test info.cmdstan_jl >= v"7"
     if haskey(ENV, "CMDSTAN")
         @test info.cmdstan_home == ENV["CMDSTAN"]

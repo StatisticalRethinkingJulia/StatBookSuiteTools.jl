@@ -3,12 +3,12 @@
 
 module CmdStanExt
 
-using BookSuiteTools
-import BookSuiteTools: posterior_df, fit_summary, distr, loglik, compare_with_stan,
+using StatBookSuiteTools
+import StatBookSuiteTools: posterior_df, fit_summary, distr, loglik, compare_with_stan,
     cmdstan_info, incomplete_chains, chains_df
-using BookSuiteTools: draws_sampler, suite_versions
-using BookSuiteTools.DataFrames
-using BookSuiteTools.Distributions: Normal, MvNormal
+using StatBookSuiteTools: draws_sampler, suite_versions
+using StatBookSuiteTools.DataFrames
+using StatBookSuiteTools.Distributions: Normal, MvNormal
 using CmdStan
 
 """
@@ -138,7 +138,7 @@ end
 function cmdstan_info()
     home = try cmdstan_home() catch; nothing end
     (; suite_versions()...,
-     booksuitetools = pkgversion(BookSuiteTools),
+     statbooksuitetools = pkgversion(StatBookSuiteTools),
      cmdstan_jl = pkgversion(CmdStan),
      cmdstan_home = home,
      cmdstan_version = isnothing(home) ? nothing : cmdstan_version(home))

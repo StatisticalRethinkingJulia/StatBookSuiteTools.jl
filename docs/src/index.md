@@ -1,4 +1,4 @@
-# BookSuiteTools.jl
+# StatBookSuiteTools.jl
 
 The code that four suites of [Pluto](https://plutojl.org) notebooks share. Each suite translates the models of a book to Julia, for three samplers (CmdStan.jl, DynamicHMC.jl and Turing.jl):
 
@@ -9,7 +9,7 @@ The code that four suites of [Pluto](https://plutojl.org) notebooks share. Each 
 | *Data Analysis Using Regression and Multilevel/Hierarchical Models* | [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl) |
 | *Bayesian Workflow* | [BayesianWorkflow.jl](https://github.com/BayesianWorkflowCmdStanJulia/BayesianWorkflow.jl) |
 
-If you want to run the notebooks of a book, you don't need this page: install a notebook project of the suite. The package of the suite loads BookSuiteTools.jl and exports the functions that its notebooks use.
+If you want to run the notebooks of a book, you don't need this page: install a notebook project of the suite. The package of the suite loads StatBookSuiteTools.jl and exports the functions that its notebooks use.
 
 ## What is in it
 

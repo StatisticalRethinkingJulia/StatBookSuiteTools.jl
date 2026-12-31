@@ -2,18 +2,18 @@
 
 module MakieExt
 
-using BookSuiteTools
-import BookSuiteTools: trankplot, plot_chains
-using BookSuiteTools.CategoricalArrays: categorical, cut, levelcode
-using BookSuiteTools.DataFrames: DataFrame
-using BookSuiteTools.KernelDensity: kde
+using StatBookSuiteTools
+import StatBookSuiteTools: trankplot, plot_chains
+using StatBookSuiteTools.CategoricalArrays: categorical, cut, levelcode
+using StatBookSuiteTools.DataFrames: DataFrame
+using StatBookSuiteTools.KernelDensity: kde
 using Makie
 
 function trankplot(df::DataFrame, param::AbstractString;
         bins=40, n_draws=1000, n_chains=4, n_eff=0, kwargs...)
 
     nt_args = (n_draws=n_draws, n_chains=n_chains)
-    ranks = BookSuiteTools.rank_vector(df[:, param], nt_args)
+    ranks = StatBookSuiteTools.rank_vector(df[:, param], nt_args)
     
     f = Figure(;size =  default_figure_resolution)
     if n_eff > 0
@@ -27,7 +27,7 @@ function trankplot(df::DataFrame, param::AbstractString;
     colors = [:black, :green, :blue, :red]
 
     for j in 1:4
-        bv = BookSuiteTools.bin_vector(ranks[:, j], 40)
+        bv = StatBookSuiteTools.bin_vector(ranks[:, j], 40)
         # Quantile bin index of the first 40 values (was parsed from the "Qn: ..." label,
         # which CategoricalArrays 1 no longer produces)
         s = levelcode.(cut(bv, 40))[1:40]
