@@ -1,5 +1,11 @@
 # StatBookSuiteTools.jl
 
+![Lifecycle](https://img.shields.io/badge/lifecycle-active-green.svg)
+[![Docs stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/stable)
+[![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/dev)
+[![CI](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl/actions/workflows/CI.yml)
+[![Coverage](https://codecov.io/gh/StatisticalRethinkingJulia/StatBookSuiteTools.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/StatisticalRethinkingJulia/StatBookSuiteTools.jl)
+
 The code that four suites of Pluto notebooks share. Each suite translates the models of a book to Julia, for CmdStan.jl, DynamicHMC.jl and Turing.jl:
 
 * [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) for *Statistical Rethinking*
@@ -23,8 +29,33 @@ A change in results or in behaviour gets a new minor version (0.1 to 0.2). Each 
 
 ## Documentation
 
-`docs/src` has the pages: using a sampler, how a suite uses this package, and the functions.
+The [documentation](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/dev/) has these pages: [using a sampler](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/dev/samplers/), [how a suite uses this package](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/dev/suites/), the [references](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/dev/references/) and the [functions](https://statisticalrethinkingjulia.github.io/StatBookSuiteTools.jl/dev/functions/).
 
 ## License
 
 MIT, see [LICENSE.md](LICENSE.md).
+
+## References
+
+The four suites are focused on:
+
+1. [Gelman, Hill: Data Analysis Using Regression and Multilevel/Hierarchical Models](http://www.stat.columbia.edu/~gelman/arm/)
+2. [McElreath: Statistical Rethinking, 2nd edition](https://xcelab.net/rm/statistical-rethinking/)
+3. [Gelman, Hill, Vehtari: Regression and Other Stories](https://avehtari.github.io/ROS-Examples/)
+4. [Gelman, Vehtari, McElreath et al.: Bayesian Workflow](https://github.com/avehtari/Bayesian-Workflow) (CRC Press, 2026)
+
+There is no shortage of other good books on Bayesian statistics. A few of my favorites are:
+
+5. [Bolstad: Introduction to Bayesian statistics](http://www.wiley.com/WileyCDA/WileyTitle/productCd-1118593227.html)
+6. [Bolstad: Understanding Computational Bayesian Statistics](http://www.wiley.com/WileyCDA/WileyTitle/productCd-0470046090.html)
+7. [Kruschke: Doing Bayesian Data Analysis](https://sites.google.com/site/doingbayesiandataanalysis/what-s-new-in-2nd-ed)
+8. [Lee, Wagenmakers: Bayesian Cognitive Modeling](https://www.cambridge.org/us/academic/subjects/psychology/psychology-research-methods-and-statistics/bayesian-cognitive-modeling-practical-course?format=PB&isbn=9781107603578)
+9. [Betancourt: A Conceptual Introduction to Hamiltonian Monte Carlo](https://arxiv.org/abs/1701.02434)
+10. [Gelman, Carlin, and others: Bayesian Data Analysis](http://www.stat.columbia.edu/~gelman/book/)
+11. [Pearl, Glymour, Jewell: Causal Inference in Statistics: A Primer](https://www.wiley.com/en-us/Causal+Inference+in+Statistics%3A+A+Primer-p-9781119186847)
+12. [Pearl, Judea and MacKenzie, Dana: The Book of Why](https://www.basicbooks.com/titles/judea-pearl/the-book-of-why/9780465097616/)
+13. [Scott Cunningham: Causal Inference - the mixtapes](https://mixtape.scunning.com)
+
+A good book to understand most of the Julia constructs used in the notebooks is:
+
+14. [Bogumił Kamiński: Julia for Data Analysis](https://www.manning.com/books/julia-for-data-analysis).

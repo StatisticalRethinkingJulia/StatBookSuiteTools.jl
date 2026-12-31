@@ -15,6 +15,7 @@ makedocs(
         "Home" => "index.md",
         "Using a sampler" => "samplers.md",
         "In a book suite" => "suites.md",
+        "References" => "references.md",
         "Functions" => "functions.md",
     ],
     checkdocs = :exports,
