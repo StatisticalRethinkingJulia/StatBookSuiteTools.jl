@@ -21,7 +21,7 @@ Turing.jl draws `post` (see [`compare_posteriors`](@ref)).
     reuses an executable it built earlier.
 * `fit`: the CmdStan.jl result; `model`: the compiled `StanModel`.
 * `dropped_chains`: the Stan chains left out of the comparison because they
-  have fewer draws than asked for (see [`incomplete_chains`](@ref)); usually empty.
+  have fewer draws than asked for (see `incomplete_chains`); usually empty.
 
 `sampler`, `"dhmc"` or `"turing"`, says where `post` comes from. By default that is read from
 the metadata that `posterior_df` adds to the draws or, without it, from the sampler that is

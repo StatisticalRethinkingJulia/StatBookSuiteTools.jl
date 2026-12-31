@@ -57,7 +57,7 @@ draw `s`. For a DynamicHMC result, `f(θ)` returns the log likelihood of each ob
 a Turing result, the first argument is the Turing model. The methods are in the DynamicHMCExt
 extension (`using DynamicHMC`) and the TuringExt extension (`using Turing, MCMCChains`).
 
-[`loglik`](@ref)`(f, result)` computes it from a function `f(θ)` for both samplers.
+`loglik(f, result)` computes it from a function `f(θ)` for both samplers.
 """
 function pointwise_loglik end
 

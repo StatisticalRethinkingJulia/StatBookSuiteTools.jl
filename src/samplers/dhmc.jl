@@ -43,7 +43,7 @@ fastest for models with up to a few dozen parameters. `ad = :ReverseDiff` uses
 ReverseDiff with a compiled tape, which is much faster for models with
 hundreds of parameters; a compiled tape is only valid when the log density has
 no `if`s or loops whose path depends on the parameter values. That also holds for the
-transformation: use [`as_interval`](@ref)`(a, b)` in the place of `as(Real, a, b)`, which has
+transformation: use `as_interval(a, b)` in the place of `as(Real, a, b)`, which has
 such a branch. Each chain first checks the gradient at two points, and throws an error if the
 compiled tape is not valid there.
 
