@@ -20,7 +20,7 @@ compare_posteriors
 link
 simulate
 hpdi
-sample(::DataFrame, ::Any)
+BookSuiteTools.sample(::BookSuiteTools.DataFrame, ::Any)
 scale_df_cols!
 jitter
 ```
@@ -69,7 +69,7 @@ TuringQuap
 
 ```@docs
 Regression
-transformation(::Regression)
+transformation
 turing_model
 ```
 
